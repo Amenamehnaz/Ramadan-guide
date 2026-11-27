@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ramadan Preparation Guide</title>
+<meta name="description" content="Twelve tips to prepare for a productive Ramadan, with a checklist, notes and progress tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+/* Layout concept: a printable A4 booklet. Each section is one A4-width card on screen and exactly one A4 page in print.
+   Single deliberate look (burgundy, cream, muted gold), so it does not switch with the viewer theme. */
+:root{
+  --bg:#E9DECA; --paper:#FBF6EC; --cream:#F5EDE0; --beige:#EADDC7; --line:#E0D0B5;
+  --burg:#6E1F33; --deep:#3F0F1D; --gold:#C8A56A; --gold-d:#8A6A2E; --ink:#2A1519; --mute:#6F5557;
+  --serif:'Fraunces','Cardo','Georgia',serif; --sans:'DM Sans','Helvetica Neue',Arial,sans-serif;
+  --ar:'Amiri','FreeSerif','Traditional Arabic','Geeza Pro',serif;
+  --geo-gold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C8A56A' stroke-width='1' opacity='.55'%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  --geo-burg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%236E1F33' stroke-width='1' opacity='.5'%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--sans);padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:794px;margin:0 auto}
+[lang=ar]{font-family:var(--ar);direction:rtl}
+
+/* sticky progress nav (screen only) */
+.topnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:0 auto 22px;max-width:794px;padding:10px 0 8px;background:rgba(233,222,202,.94);backdrop-filter:blur(8px)}
+.tn-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.tn-title{font:600 1.05rem var(--serif);color:var(--burg)}
+.tn-count{font:500 .85rem var(--sans);color:var(--mute);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:9px;background:rgba(110,31,51,.15);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--gold),var(--burg));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:9px;padding-bottom:2px}
+.chips a{flex:none;min-width:34px;text-align:center;text-decoration:none;font:500 .82rem var(--sans);color:var(--burg);padding:5px 10px;border-radius:99px;border:1px solid var(--line);transition:background .2s,color .2s}
+.chips a:hover{background:rgba(110,31,51,.08)}
+.chips a.act{background:var(--burg);color:var(--cream);border-color:var(--burg)}
+.chips a.done:not(.act){border-color:var(--gold);color:var(--gold-d)}
+.chips a:focus-visible{outline:2px solid var(--burg);outline-offset:2px}
+
+/* pages */
+.page{position:relative;margin:0 auto 28px;background:var(--paper);border-radius:26px;box-shadow:0 24px 50px -28px rgba(63,15,29,.45),0 2px 0 rgba(255,255,255,.6) inset;overflow:hidden;scroll-margin-top:118px}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 44px 18px;font:500 .68rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d)}
+.pdots{display:flex;gap:5px}
+.pdots i{width:7px;height:7px;border-radius:50%;border:1px solid var(--gold);transition:background .4s}
+.pdots i.on{background:var(--gold)}
+.pdots i.cur{border-color:var(--burg);box-shadow:0 0 0 2px rgba(110,31,51,.18)}
+
+/* cover */
+.cover{background:radial-gradient(120% 90% at 70% 0%,#8a2a42 0%,var(--burg) 42%,var(--deep) 100%);color:var(--cream);min-height:920px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:46px 40px 0}
+.cover::before{content:"";position:absolute;inset:0;background:var(--geo-gold);opacity:.22;pointer-events:none}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cover>*{position:relative}
+.bism{font:400 1.55rem/1.6 var(--ar);color:var(--gold);letter-spacing:0}
+.crescent{position:absolute!important;right:-6px;top:70px;width:300px;max-width:42%;animation:floaty 9s ease-in-out infinite}
+.crescent svg{width:100%;display:block;filter:drop-shadow(0 0 28px rgba(200,165,106,.45))}
+.lantern{position:absolute!important;top:0;transform-origin:50% 0;animation:swing 7s ease-in-out infinite}
+.lantern svg{display:block;width:100%;height:auto}
+.l1{left:6%;width:58px}.l2{left:17%;width:44px;animation-delay:-2s}.l3{left:27%;width:34px;animation-delay:-4s}
+.stars{position:absolute!important;inset:0;pointer-events:none}
+.stars svg{position:absolute;fill:var(--gold);animation:twinkle 4s ease-in-out infinite}
+.ctitle{margin-top:200px}
+.eyebrow-c{font:500 .78rem var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.cover h1{font:400 clamp(2.1rem,8vw,3.5rem)/1.12 var(--serif);letter-spacing:.04em;text-transform:uppercase;margin-top:18px;text-wrap:balance}
+.cover h1 .n12{display:block;font-size:2.6em;line-height:.95;color:var(--gold);letter-spacing:0;font-style:italic;margin-bottom:6px}
+.cover .rule{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:26px auto 20px}
+.cover .sub{max-width:30ch;margin:0 auto;font:400 1.15rem/1.55 var(--serif);font-style:italic;color:#ecd8c8}
+.cover .ar-big{font:400 2.4rem/1.4 var(--ar);color:var(--gold);margin-top:22px}
+.begin{margin-top:24px;display:inline-block;font:500 .82rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cream);text-decoration:none;padding:11px 24px;border:1px solid var(--gold);border-radius:99px;transition:background .25s,color .25s}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}.cta .begin{margin-top:0}
+.dlbtn{display:inline-block;margin-top:18px;font:500 .82rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--cream);background:var(--burg);text-decoration:none;padding:12px 26px;border-radius:99px;transition:background .25s}.dlbtn:hover{background:var(--deep)}.dlbtn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.begin:hover{background:var(--gold);color:var(--deep)}
+.begin:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.skyline{position:relative;margin:auto -40px 0;width:calc(100% + 80px);line-height:0}
+.skyline svg{width:100%;height:auto;display:block}
+
+/* intro */
+.intro{padding:52px 52px 0}
+.kicker{font:500 .74rem var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold-d)}
+.intro h2{font:400 clamp(1.9rem,6vw,2.7rem)/1.12 var(--serif);color:var(--deep);letter-spacing:-.01em;margin:12px 0 18px;text-wrap:balance}
+.intro h2 em{color:var(--burg)}
+.intro p{max-width:58ch;margin-bottom:12px}
+.pull{margin:20px 0;padding:20px 24px;border-radius:20px;background:var(--cream);border:1px solid var(--line);font:italic 1.08rem/1.6 var(--serif);color:var(--burg);position:relative}
+.checklist{display:grid;gap:10px;margin:22px 0}
+.cb{display:flex;align-items:center;gap:14px;cursor:pointer;position:relative}
+.cb input{position:absolute;opacity:0;width:0;height:0}
+.box{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid var(--burg);background:var(--paper);position:relative;transition:background .25s,transform .25s}
+.box::after{content:"";position:absolute;left:7px;top:2px;width:7px;height:13px;border:solid var(--cream);border-width:0 2.2px 2.2px 0;transform:rotate(42deg) scale(0);transition:transform .25s}
+.cb input:checked+.box{background:var(--burg);transform:scale(1.06)}
+.cb input:checked+.box::after{transform:rotate(42deg) scale(1)}
+.cb input:focus-visible+.box{outline:2px solid var(--gold);outline-offset:3px}
+.cb .lbl{font:500 1.02rem var(--serif);color:var(--deep)}
+.checklist .cb{padding:13px 18px;border-radius:16px;background:var(--cream);border:1px solid var(--line);transition:border-color .25s,transform .25s}
+.checklist .cb:hover{border-color:var(--gold);transform:translateX(3px)}
+.howto{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
+.howto span{font:500 .78rem var(--sans);padding:6px 13px;border-radius:99px;background:var(--beige);color:var(--burg)}
+
+/* tip pages */
+.tophead{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:36px 44px 34px;background:radial-gradient(100% 120% at 100% 0%,#85283f,var(--burg) 55%,var(--deep));color:var(--cream)}
+.tophead::before{content:"";position:absolute;inset:0;background:var(--geo-gold);opacity:.2}
+.tophead>*{position:relative}
+.hl{min-width:0}
+.num{font:italic 400 5.4rem/.9 var(--serif);color:var(--gold)}
+.eyebrow{font:500 .7rem var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#e7cfa0;margin:10px 0 8px}
+.tophead h2{font:400 clamp(1.7rem,5.4vw,2.35rem)/1.1 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.tophead .orig{font:400 .86rem/1.4 var(--sans);color:#e0c9bd;margin-top:8px;max-width:38ch}
+.medal{flex:none;width:136px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;color:var(--gold);background:radial-gradient(circle,rgba(200,165,106,.18),rgba(200,165,106,.04) 70%);border:1px solid rgba(200,165,106,.7)}
+.medal::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px dashed rgba(200,165,106,.55)}
+.medal svg{width:68%;height:68%;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;transition:transform .8s}
+.page:hover .medal svg{transform:rotate(-4deg) scale(1.05)}
+.tbody{padding:28px 44px 6px;display:flex;flex-direction:column;gap:16px}
+.tbody p{max-width:66ch}
+.tbody .lead{font-size:1.02rem}
+.card{border-radius:20px;padding:20px 24px;background:var(--cream);border:1px solid var(--line)}
+.quote{position:relative;padding:18px 22px 18px 26px;border-radius:18px;background:var(--cream);border:1px solid var(--line)}
+.quote::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:var(--gold)}
+.quote .q{font:italic 1.02rem/1.55 var(--serif);color:var(--deep)}
+.quote .src{display:block;margin-top:8px;font:500 .76rem var(--sans);letter-spacing:.04em;color:var(--gold-d)}
+.quote .ar{font:400 1.7rem/2 var(--ar);color:var(--deep);direction:rtl;text-align:right;margin-bottom:6px}
+.today{display:flex;gap:16px;align-items:flex-start;padding:18px 22px;border-radius:20px;background:var(--beige);border:1px solid var(--line)}
+.today .tag{flex:none;font:600 .68rem var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--paper);background:var(--burg);border-radius:99px;padding:6px 13px;margin-top:1px}
+.today p{font-size:.98rem;color:var(--deep)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:2px}
+.foot .cb .box{width:30px;height:30px;border-radius:10px;border-color:var(--gold-d)}
+.foot .cb .box::after{left:9px;top:3px;width:9px;height:16px}
+.foot .cb .lbl{font:italic 600 1.1rem var(--serif);color:var(--burg)}
+.remind{font:italic 400 .98rem/1.45 var(--serif);color:var(--mute);max-width:32ch;text-align:right;display:flex;gap:8px;align-items:flex-start;justify-content:flex-end}
+.remind svg{flex:none;width:14px;height:14px;fill:var(--gold);margin-top:5px}
+.notes{padding:6px 44px 4px}
+.nlabel{font:500 .7rem var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-d);margin-bottom:2px}
+textarea,.ln{display:block;width:100%;border:0;background:repeating-linear-gradient(to bottom,transparent 0 29px,rgba(110,31,51,.34) 29px 30px);font:italic 1rem/30px var(--serif);color:var(--burg);resize:none;padding:0;outline:none;overflow:hidden}
+textarea:focus-visible{background-color:rgba(200,165,106,.1)}
+input.ln{height:30px;background:none;border-bottom:1px solid rgba(110,31,51,.3);padding:0 2px;font-size:.95rem}
+input.ln:focus-visible{background:rgba(200,165,106,.12)}
+
+/* special blocks */
+.heartcard{position:relative;border-radius:24px;padding:34px 30px;text-align:center;background:radial-gradient(90% 120% at 50% 0%,#f3e3d4,var(--cream));border:1px solid var(--line);overflow:hidden}
+.heartcard svg.bg{position:absolute;left:50%;top:50%;width:230px;transform:translate(-50%,-50%);fill:none;stroke:var(--gold);stroke-width:1.2;opacity:.55;animation:beat 3.6s ease-in-out infinite}
+.heartcard p{position:relative;max-width:26ch;margin:0 auto;font:italic 400 1.5rem/1.35 var(--serif);color:var(--burg)}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:8px 0 2px}
+.timeline::before{content:"";position:absolute;left:16%;right:16%;top:46px;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 7px,transparent 7px 13px)}
+.tl{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px}
+.tl .dot{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--burg);color:var(--gold);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--gold)}
+.tl:nth-child(3) .dot{background:var(--deep)}
+.tl svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tl .m{font:500 .72rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d)}
+.tl .v{font:600 1.5rem/1 var(--serif);color:var(--burg);letter-spacing:.06em}
+.tl .d{font-size:.86rem;line-height:1.4;color:var(--mute);max-width:20ch}
+.duacard{position:relative;text-align:center;padding:30px 28px;border-radius:24px;background:var(--paper);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:6px;margin:6px 6px}
+.duacard .ar{font:400 clamp(1.7rem,6vw,2.5rem)/1.9 var(--ar);color:var(--deep)}
+.duacard .tr{font:italic 1.05rem var(--serif);color:var(--burg);margin-top:8px}
+.duacard .en{margin:6px auto 0;color:var(--mute);max-width:44ch}
+.duacard .src{display:block;margin-top:10px;font:500 .76rem var(--sans);color:var(--gold-d)}
+.weak{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:16px;background:var(--cream);border:1px dashed var(--gold-d);font-size:.92rem;color:var(--deep)}
+.weak b{flex:none;font:600 .68rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--burg);background:var(--beige);padding:5px 11px;border-radius:99px;margin-top:1px}
+.kl{display:grid;gap:9px}
+.kl .row{display:grid;grid-template-columns:1fr minmax(120px,38%);gap:14px;align-items:end;padding:10px 16px;border-radius:15px;background:var(--cream);border:1px solid var(--line)}
+.kl .lbl{font:500 1rem var(--serif)}
+.kl .row small{display:block;font:500 .62rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);margin-bottom:-2px}
+.planner{border-radius:20px;padding:18px 18px 14px;background:var(--cream);border:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:minmax(78px,1.5fr) repeat(10,minmax(0,1fr));gap:5px;align-items:center}
+.pgrid .h{font:500 .66rem var(--sans);text-align:center;color:var(--gold-d);letter-spacing:.06em}
+.pgrid .r{font:500 .86rem var(--serif);color:var(--deep);white-space:nowrap}
+.pgrid label{display:grid;place-items:center;cursor:pointer;height:25px}
+.pgrid input{position:absolute;opacity:0}
+.pgrid .c{width:19px;height:19px;border-radius:6px;border:1.3px solid rgba(110,31,51,.5);background:var(--paper);transition:background .2s,transform .2s;position:relative}
+.pgrid .c::after{content:"";position:absolute;left:5.5px;top:1.5px;width:5px;height:9px;border:solid var(--cream);border-width:0 2px 2px 0;transform:rotate(42deg) scale(0);transition:transform .2s}
+.pgrid input:checked+.c{background:var(--burg)}
+.pgrid input:checked+.c::after{transform:rotate(42deg) scale(1)}
+.pgrid input:focus-visible+.c{outline:2px solid var(--gold);outline-offset:2px}
+.pcap{font:italic .85rem var(--serif);color:var(--mute);margin-top:10px;text-align:center}
+.prompt{border-radius:20px;padding:16px 22px 12px;background:var(--cream);border:1px solid var(--line)}
+.prompt h3{font:italic 500 1.2rem/1.25 var(--serif);color:var(--burg);margin-bottom:4px}
+.chipsrow{display:flex;flex-wrap:wrap;gap:8px}
+.chipsrow span{font:500 .8rem var(--sans);padding:6px 13px;border-radius:99px;background:var(--beige);color:var(--burg)}
+.habits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.habits .cb{padding:12px 16px;border-radius:15px;background:var(--cream);border:1px solid var(--line)}
+.habits .cb .lbl{font:500 .95rem var(--serif)}
+.sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+.sheet label span{display:block;font:500 .62rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d)}
+
+/* tracker page */
+.track{padding:52px 52px 0}
+.ringwrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin:16px 0 22px}
+.ring{position:relative;width:150px;height:150px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bgc{stroke:var(--beige)}
+.ring .fg{stroke:var(--burg);stroke-linecap:round;stroke-dasharray:408;stroke-dashoffset:408;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:400 2.6rem var(--serif);color:var(--deep)}
+.ring b small{font:500 .66rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);display:block;text-align:center;margin-top:-6px}
+.tlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.tlist a{display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:14px;background:var(--cream);border:1px solid var(--line);text-decoration:none;color:var(--deep);font:500 .92rem var(--serif);transition:border-color .2s}
+.tlist a:hover{border-color:var(--gold)}
+.tlist .st{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--gold-d);display:grid;place-items:center;transition:background .3s}
+.tlist .on .st{background:var(--burg);border-color:var(--burg)}
+.tlist .on .st::after{content:"";width:5px;height:9px;border:solid var(--cream);border-width:0 2px 2px 0;transform:rotate(42deg) translate(-1px,-1px)}
+.tlist .n{font:italic 400 1rem var(--serif);color:var(--gold-d);width:1.6em}
+.closing{margin:26px 0 0;padding:26px 26px 30px;border-radius:22px;text-align:center;background:linear-gradient(160deg,var(--burg),var(--deep));color:var(--cream)}
+.closing .big{font:italic 400 1.7rem/1.3 var(--serif);color:var(--gold)}
+.closing p{max-width:40ch;margin:10px auto 0;color:#ecd8c8}
+
+/* motion */
+.rv{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.pre{opacity:0;transform:translateY(20px)}
+@keyframes floaty{50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes swing{50%{transform:rotate(3.5deg)}0%,100%{transform:rotate(-3.5deg)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes beat{50%{transform:translate(-50%,-50%) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv.pre{opacity:1;transform:none}}
+
+@media (max-width:620px){
+  .tophead{padding:28px 22px 26px}.tbody{padding:22px 22px 4px}.notes{padding:0 22px 4px}.intro,.track{padding:40px 24px 0}
+  .medal{width:88px}.num{font-size:4rem}.pfoot{padding:14px 22px 18px}
+  .kl .row{grid-template-columns:1fr}.habits,.sheet,.tlist{grid-template-columns:1fr}
+  .timeline::before{display:none}.timeline{grid-template-columns:1fr}.pgrid .h{font-size:.55rem}
+  .crescent{width:170px;top:80px}.ctitle{margin-top:150px}.remind{text-align:left;justify-content:flex-start}
+}
+
+/* print: one section per A4 page */
+@page{size:210mm 297mm;margin:0}
+@media print{
+  html,body{background:#fff}
+  body{padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body::before,.topnav,.cover canvas,.begin,.cta,.dlbtn{display:none!important}
+  .wrap{max-width:none}
+  .page{width:210mm;height:296.6mm;margin:0;border-radius:0;box-shadow:none;break-after:page;page-break-after:always;overflow:hidden;display:flex;flex-direction:column}
+  .page:last-child{break-after:auto;page-break-after:auto}
+  .page .pfoot{margin-top:auto}
+  .cover{min-height:0}
+  .rv,.rv.pre{opacity:1!important;transform:none!important}
+  .crescent,.lantern,.stars svg,.heartcard svg.bg{animation:none!important}
+  textarea{overflow:hidden}
+  .cover{padding-top:44px}.crescent{top:84px;width:230px}.ctitle{margin-top:185px}.skyline{margin-top:10px}.skyline svg{max-height:215px}.cover .ar-big{margin-top:14px}.cover .rule{margin:20px auto 16px}.skyline{margin-top:20px}
+  .intro,.track{flex:1;display:flex;flex-direction:column;padding-top:60px}
+  .intro p,.tbody p,.track p{font-size:1.06rem}.tbody .lead,.intro .lead{font-size:1.12rem}
+  .intro h2{font-size:2.6rem;margin-bottom:14px}.intro p.nlabel,.tbody p.nlabel{font-size:.7rem}
+  .checklist{gap:10px;margin:18px 0}.checklist .cb{padding:14px 22px}.checklist .cb .lbl{font-size:1.2rem}
+  .pull{font-size:1.12rem;padding:20px 26px;margin:14px 0}.howto span{font-size:.85rem;padding:8px 16px}
+  .tbody{flex:0 0 auto;gap:15px;padding-top:28px}#tip-6 .tbody{gap:12px}
+  .notes{flex:1;display:flex;flex-direction:column;min-height:70px;padding-bottom:8px}
+  .notes textarea{flex:1;height:100%}
+  .closing{margin-top:auto;margin-bottom:26px}.tlist a{padding:12px 16px;font-size:1rem}
+  .ringwrap{margin:26px 0 30px}
+  .quote .q{font-size:1.06rem}.today p{font-size:1.04rem}
+  .prompt textarea{height:62px}.prompt{padding:12px 20px 8px}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB0"/><stop offset=".5" stop-color="#C8A56A"/><stop offset="1" stop-color="#9C7A3C"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DFA8"/><stop offset="1" stop-color="#C8892F"/></linearGradient>
+    <mask id="crmask"><rect width="240" height="240" fill="#fff"/><circle cx="142" cy="102" r="80" fill="#000"/></mask>
+    <symbol id="lantern" viewBox="0 0 60 130">
+      <path d="M30 0V24" stroke="#C8A56A" stroke-width="1.5" fill="none"/>
+      <path d="M21 24h18l5 9H16z" fill="#C8A56A"/>
+      <path d="M16 33h28l6 44-20 14-20-14z" fill="url(#glow)" stroke="#C8A56A" stroke-width="1.4" opacity=".92"/>
+      <path d="M30 33v58M23 33l-4 40M37 33l4 40" stroke="#6E1F33" stroke-width="1.1" opacity=".55" fill="none"/>
+      <path d="M22 91h16l-3 11h-10z" fill="#C8A56A"/><circle cx="30" cy="108" r="3.2" fill="#C8A56A"/><path d="M30 111v14" stroke="#C8A56A" stroke-width="1.2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav class="topnav" aria-label="Guide navigation">
+  <div class="tn-row"><span class="tn-title">Ramadan Preparation</span><span class="tn-count" id="tnCount">0 of 12 tips started</span></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="tnBar"><i id="tnFill"></i></div>
+  <div class="chips" id="chips"></div>
+</nav>
+
+<main class="wrap" id="book">
+
+  <!-- PAGE 1 : COVER -->
+  <section class="page cover" id="cover">
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="crescent" aria-hidden="true"><svg viewBox="0 0 240 240"><circle cx="108" cy="122" r="94" fill="url(#goldg)" mask="url(#crmask)"/></svg></div>
+    <div class="lantern l1" aria-hidden="true"><svg viewBox="0 0 60 130" style="height:auto"><use href="#lantern"/></svg></div>
+    <div class="lantern l2" aria-hidden="true" style="top:0"><svg viewBox="0 0 60 130"><use href="#lantern"/></svg></div>
+    <div class="lantern l3" aria-hidden="true"><svg viewBox="0 0 60 130"><use href="#lantern"/></svg></div>
+    <p class="bism" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <div class="ctitle">
+      <p class="eyebrow-c">Ramadan Preparation Guide</p>
+      <h1><span class="n12">12</span>Powerful Tips<br>to Prepare for a<br>Productive Ramadan</h1>
+      <div class="rule"></div>
+      <p class="sub">Prepare your heart, habits, and life before the blessed month begins.</p>
+      <p class="ar-big" lang="ar">رَمَضَان</p>
+      <div class="cta"><a class="begin" href="#intro">Begin</a><a class="begin" href="Ramadan-Preparation-Guide.pdf" download>Download PDF</a></div>
+    </div>
+    <div class="skyline" aria-hidden="true">
+      <svg viewBox="0 0 794 230" preserveAspectRatio="xMidYMax slice">
+        <g fill="#2B0A15">
+          <rect x="0" y="196" width="794" height="34"/>
+          <path d="M268 196v-52c0-52 40-74 129-74s129 22 129 74v52z"/>
+          <path d="M397 70V44" stroke="#C8A56A" stroke-width="2" fill="none"/>
+          <path d="M107 196v-34c0-30 22-44 54-44s54 14 54 44v34z"/><path d="M161 118v-18" stroke="#C8A56A" stroke-width="1.6" fill="none"/>
+          <path d="M579 196v-34c0-30 22-44 54-44s54 14 54 44v34z"/><path d="M633 118v-18" stroke="#C8A56A" stroke-width="1.6" fill="none"/>
+          <rect x="222" y="56" width="16" height="140"/><path d="M216 56h28l-14-30z"/><rect x="214" y="92" width="32" height="6"/>
+          <rect x="556" y="56" width="16" height="140"/><path d="M550 56h28l-14-30z"/><rect x="548" y="92" width="32" height="6"/>
+          <rect x="30" y="150" width="14" height="46"/><path d="M25 150h24l-12-22z"/>
+          <rect x="750" y="150" width="14" height="46"/><path d="M745 150h24l-12-22z"/>
+        </g>
+        <g fill="#C8A56A" opacity=".85">
+          <path d="M381 196v-30a16 16 0 0 1 32 0v30z"/>
+          <path d="M146 196v-18a10 10 0 0 1 20 0v18z"/><path d="M618 196v-18a10 10 0 0 1 20 0v18z"/>
+          <path d="M310 196v-22a10 10 0 0 1 20 0v22zM464 196v-22a10 10 0 0 1 20 0v22z"/>
+          <circle cx="230" cy="124" r="3"/><circle cx="564" cy="124" r="3"/>
+        </g>
+        <path d="M268 144c0-52 40-74 129-74s129 22 129 74" fill="none" stroke="#C8A56A" stroke-width="1.2" opacity=".5"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- PAGE 2 : INTRODUCTION -->
+  <section class="page" id="intro">
+    <div class="intro">
+      <p class="kicker rv">Introduction</p>
+      <h2 class="rv" style="--d:.08s">Your Ramadan preparation <em>begins before Ramadan.</em></h2>
+      <p class="rv">Ramadan arrives quickly, and a busy schedule rarely leaves room for a sudden change of heart. The month feels very different for the person who has been getting ready for weeks: calmer, more focused, and less rushed.</p>
+      <div class="pull rv">If you want to maximize your Ramadan and gain Allah’s pleasure in the month, it’s best to make a checklist and follow it. Otherwise, things might get confusing and disoriented within our busy schedules.</div>
+      <p class="rv">This guide gives you twelve key points to keep in mind. Take them one at a time, tick each one when you begin, and use the notes space for your own plans.</p>
+      <div class="howto rv"><span>1 · Read the tip</span><span>2 · Do the “Start Today” step</span><span>3 · Tick “I have started this”</span><span>4 · Write your notes</span></div>
+      <p class="nlabel rv" style="margin-top:6px">Before you begin, tick what you will prepare</p>
+      <div class="checklist rv" id="introList"></div>
+    </div>
+    <div class="pfoot"><span>12 Powerful Tips</span><div class="pdots" data-cur="intro"></div><span>02</span></div>
+  </section>
+
+  <div id="tips"></div>
+
+  <!-- PAGE 15 : TRACKER -->
+  <section class="page" id="tracker">
+    <div class="track">
+      <p class="kicker rv">Your progress</p>
+      <h2 class="rv" style="font:400 clamp(1.9rem,6vw,2.7rem)/1.12 var(--serif);color:var(--deep);margin:12px 0 4px">Preparation tracker</h2>
+      <p class="rv" style="max-width:52ch">Every tip you tick fills the ring. On a printed copy, tick the circles by hand as you go.</p>
+      <div class="ringwrap rv">
+        <div class="ring"><svg viewBox="0 0 150 150"><circle class="bgc" cx="75" cy="75" r="65"/><circle class="fg" id="ringFg" cx="75" cy="75" r="65"/></svg><b><span id="ringNum">0<small>of 12</small></span></b></div>
+        <p style="flex:1;min-width:200px;font:italic 1.1rem/1.5 var(--serif);color:var(--burg)" id="ringMsg">Begin with one tip today.</p>
+      </div>
+      <div class="tlist rv" id="tlist"></div>
+      <div class="rv" style="text-align:center"><a class="dlbtn" href="Ramadan-Preparation-Guide.pdf" download>Download the printable PDF</a></div>
+      <div class="closing rv">
+        <p class="big">Ramadan Mubarak in advance</p>
+        <p>May Allah bless us in Rajab and Sha’ban, let us reach Ramadan, and accept our efforts.</p>
+      </div>
+    </div>
+    <div class="pfoot"><span>12 Powerful Tips</span><div class="pdots" data-cur="tracker"></div><span>15</span></div>
+  </section>
+</main>
+
+<script>
+/* ---------- content ---------- */
+const ICON={
+heart:'<path d="M50 80C22 60 14 42 23 30c8-10 22-6 27 5 5-11 19-15 27-5 9 12 1 30-27 50z"/><path d="M50 8v9M45.5 12.5h9"/><path d="M36 38c3-4 8-4 11 0" opacity=".6"/>',
+seed:'<path d="M50 84V46"/><path d="M50 62c-14 0-22-8-22-20 14 0 22 8 22 20z"/><path d="M50 52c0-12 8-20 22-20 0 12-8 20-22 20z"/><path d="M28 84h44"/>',
+drop:'<path d="M50 20C42 34 30 46 30 60a20 20 0 0 0 40 0C70 46 58 34 50 20z"/><path d="M40 62a10 10 0 0 0 8 8" opacity=".6"/>',
+wheat:'<path d="M50 88V28"/><path d="M50 46c-8 0-12-6-12-12 8 0 12 6 12 12zM50 46c8 0 12-6 12-12-8 0-12 6-12 12zM50 64c-8 0-12-6-12-12 8 0 12 6 12 12zM50 64c8 0 12-6 12-12-8 0-12 6-12 12z"/><path d="M50 28c-3-4-3-8 0-12 3 4 3 8 0 12z"/>',
+hands:'<path d="M22 56q28 44 56 0"/><path d="M33 54q17 26 34 0"/><path d="M60 14a14 14 0 1 0 7 24 11 11 0 1 1-7-24z"/><path d="M36 26l1.6 4 4 .4-3 2.8.9 4-3.5-2.1-3.5 2.1.9-4-3-2.8 4-.4z" opacity=".8"/>',
+book:'<path d="M50 32c-10-6-22-6-32-2v42c10-4 22-4 32 2 10-6 22-6 32-2V30c-10-4-22-4-32 2z"/><path d="M50 32v42"/><path d="M26 42h16M26 52h16M26 62h12M58 42h16M58 52h16" opacity=".6"/>',
+planner:'<rect x="22" y="24" width="56" height="60" rx="8"/><path d="M36 17v12M64 17v12M22 42h56"/><path d="M32 56l5 5 9-10M56 58h14M32 73l5 5 9-10M56 75h14"/>',
+back:'<path d="M74 42a26 26 0 1 0 3 16"/><path d="M78 26v18H60"/><path d="M48 40a12 12 0 1 0 7 22 9 9 0 1 1-7-22z"/>',
+calmoon:'<rect x="22" y="26" width="56" height="58" rx="8"/><path d="M22 42h56M36 19v12M64 19v12"/><path d="M52 50a11 11 0 1 0 5 20 9 9 0 1 1-5-20z"/>',
+mat:'<path d="M30 80V44Q30 20 50 12Q70 20 70 44V80Z"/><path d="M40 74V48Q40 34 50 28Q60 34 60 48V74Z"/><path d="M30 86h40M36 86v6M44 86v6M52 86v6M60 86v6"/>',
+pulse:'<circle cx="50" cy="50" r="34"/><path d="M18 52h17l7-17 12 34 8-17h20"/>',
+scale:'<path d="M50 18v62M30 82h40M22 30h56"/><path d="M22 30L10 56h24zM78 30L66 56h24z"/><path d="M10 56a12 6 0 0 0 24 0M66 56a12 6 0 0 0 24 0"/>',
+quran:'<path d="M50 40c-9-5-20-5-30-1v32c10-4 21-4 30 1 9-5 20-5 30-1V39c-10-4-21-4-30 1z"/><path d="M50 40v32"/><path d="M28 80l22-10 22 10"/><path d="M50 8l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/>',
+palm:'<path d="M50 88V48"/><path d="M50 48C38 46 28 52 22 64M50 48c12-2 22 4 28 16M50 48C42 36 32 32 24 34M50 48c8-12 18-16 26-14M50 48V28"/><ellipse cx="43" cy="55" rx="3" ry="4.6"/><ellipse cx="57" cy="55" rx="3" ry="4.6"/>'
+};
+const SPARK='<svg viewBox="0 0 20 20"><path d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z"/></svg>';
+const arabic=(t,cls='ar')=>`<div class="${cls}" lang="ar">${t}</div>`;
+const notes=(k,label,rows=3)=>`<div class="notes rv"><p class="nlabel">${label}</p><textarea id="n-${k}" data-k="note-${k}" rows="${rows}" aria-label="${label}"></textarea></div>`;
+
+const TIPS=[
+{n:1,title:'Come back clean',orig:'Make Taubah and Istigfar for Previous Sins',icon:'heart',
+ body:()=>`<p class="lead rv">Make a firm determination to start a new life from Ramadan, a life in the light of the Quran and the Sunnah. For that, make amends with Allah starting today.</p>
+ <p class="rv">Ask for forgiveness from Allah and repent for your past sins before Ramadan so that you can start your account clean when the blessed month arrives.</p>
+ <div class="heartcard rv"><svg class="bg" viewBox="0 0 100 100"><path d="M50 88C18 64 8 42 20 28c9-11 25-6 30 6 5-12 21-17 30-6 12 14 2 36-30 60z"/></svg><p>Enter Ramadan with a heart that sincerely seeks forgiveness.</p></div>`,
+ today:'After your next prayer, sit quietly for five minutes. Ask Allah for forgiveness and resolve to leave what you regret.',
+ remind:'A sincere return is never too late to begin.',
+ notes:['What I am returning to Allah from',4]},
+{n:2,title:'Sow before the season',orig:'Start Your Preparations from Rajab',icon:'seed',
+ body:()=>`<p class="lead rv">Rajab is the month when many scholars in the past would start their preparations for Ramadan.</p>
+ <div class="quote rv"><p class="q">The month of Rajab is a month for sowing, the month of Sha‘ban is a month for irrigating the crop, and Ramadan is a month for harvesting the crop.</p><span class="src">Abu Bakr al-Warraaq al-Balkhi (RA)</span></div>
+ <div class="quote rv"><p class="q">Rajab is the month for giving up sins, Sha‘ban is the month for doing acts of obedience, and Ramadan is the month for waiting for gifts and honours.</p><span class="src">Dhu’n-Noon al-Masri (RA)</span></div>
+ <div class="timeline rv">
+  <div class="tl"><div class="dot"><svg viewBox="0 0 100 100">${ICON.seed}</svg></div><span class="m">Rajab</span><span class="v">SOW</span><span class="d">Give up sins</span></div>
+  <div class="tl"><div class="dot"><svg viewBox="0 0 100 100">${ICON.drop}</svg></div><span class="m">Sha‘ban</span><span class="v">WATER</span><span class="d">Acts of obedience</span></div>
+  <div class="tl"><div class="dot"><svg viewBox="0 0 100 100">${ICON.wheat}</svg></div><span class="m">Ramadan</span><span class="v">HARVEST</span><span class="d">Gifts and honours</span></div>
+ </div>
+ <p class="rv">So don’t delay your Ramadan preparation any later than the month of Rajab.</p>`,
+ today:'Look up when Rajab begins this year and set a reminder on your phone to start your preparation that day.',
+ remind:'The harvest is shaped by the days you plant.',
+ notes:['My plan for Rajab, Sha‘ban and Ramadan',3]},
+{n:3,title:'Ask to arrive',orig:'Make Dua to Reach Ramadan',icon:'hands',
+ body:()=>`<p class="lead rv">Make a lot of dua to Allah to reach Ramadan. The following dua has been mentioned in several books of hadith:</p>
+ <div class="duacard rv">${arabic('اللَّهُمَّ بَارِكْ لَنَا فِي رَجَبٍ وَشَعْبَانَ وَبَلِّغْنَا رَمَضَانَ')}
+  <p class="tr">Allahumma barik lana fi Rajaba wa Sha‘bana wa ballighna Ramadan.</p>
+  <p class="en">“O Allah, bless us in Rajab and Sha‘ban and let us reach Ramadan.”</p><span class="src">[Tabarani al-Awsat: 3939]</span></div>
+ <div class="weak rv"><b>Note</b><span>This Hadith is classified as weak. But there is nothing wrong with a person asking Allah to make him/her reach Ramadan.</span></div>`,
+ today:'Ask Allah today, in this dua or in your own words, to let you reach Ramadan.',
+ remind:'Asking to reach the month is itself an act of longing.',
+ notes:['My own dua for Ramadan',3]},
+{n:4,title:'Learn before you fast',orig:'Learn the Rules and Regulations (Mas’ala) of Ramadan',icon:'book',
+ body:()=>`<p class="lead rv">Gather your knowledge about the Fiqh of Ramadan from an authentic source or a knowledgeable scholar. Things that break your fast and things that don’t, Sunnah of Ramadan, rules of Sadaqat ul Fitr, rules of I’tikaf, etc.</p>
+ <p class="rv">Learn about them beforehand so that you can be cautious during Ramadan.</p>
+ <div class="kl rv" id="kl"></div>`,
+ today:'Choose one trusted book, course or scholar, and write the name below next to the first topic you will study.',
+ remind:'Knowing the rules lets you worship with confidence.'},
+{n:5,title:'Plan your worship',orig:'Collect a Ramadan Planner',icon:'planner',
+ body:()=>`<p class="lead rv">Another effective way to keep track of your progress in Ramadan is to use a Ramadan Planner. It keeps everything organised and motivates you to complete your daily target of A’mals (good deeds).</p>
+ <p class="rv">So, before Ramadan, collect the planner you want to follow.</p>
+ <div class="planner rv"><div class="pgrid" id="pgrid"></div><p class="pcap">A sample week and a half of daily worship tracking. Tap a square to tick it.</p></div>`,
+ today:'Choose the planner you will really use, printed or digital, and write your daily targets in it.',
+ remind:'Small daily deeds, written down, become a habit.',
+ notes:['My daily targets (A’mals)',3]},
+{n:6,title:'Look back, then change',orig:'Reflect on the Mistakes Made in the Last Ramadan',icon:'back',
+ body:()=>`<p class="lead rv">Find out what went wrong in the last Ramadan. Maybe you wanted to finish reciting the entire Quran but couldn’t. Perhaps you couldn’t pray enough on the odd nights of the last ten days of Ramadan in search of Laylatul Qadr. Probably, you intended to do I’tikaf, but something came up, and you couldn’t. Ask yourself the question, what went wrong?</p>
+ <p class="rv">Once you identify the reasons, note it down on your Ramadan preparation checklist under the outline, “Things to avoid this Ramadan”. Try to avoid them again this year. In sha Allah, this Ramadan will be special for you.</p>
+ <div class="prompt rv"><h3>Last Ramadan, what stopped me?</h3><textarea id="n-6a" data-k="note-6a" rows="3" aria-label="Last Ramadan, what stopped me?"></textarea></div>
+ <div class="prompt rv"><h3>What will I change this year?</h3><textarea id="n-6b" data-k="note-6b" rows="3" aria-label="What will I change this year?"></textarea></div>
+ <div class="prompt rv"><h3>Things I want to avoid this Ramadan.</h3><textarea id="n-6c" data-k="note-6c" rows="3" aria-label="Things I want to avoid this Ramadan"></textarea></div>`,
+ today:'Write one honest answer to “what went wrong?” in the first box below.',
+ remind:'Last year is a teacher, not a verdict.'},
+{n:7,title:'Fast your way in',orig:'Keep Voluntary Fasts in the Month of Sha’ban',icon:'calmoon',
+ body:()=>`<p class="lead rv">In preparation for Ramadan, Rasulullah ﷺ would fast almost the entire month of Sha’ban. So, Sha’ban is the perfect time for you to keep a lot of voluntary fasts to prepare yourself for Ramadan fasting.</p>
+ <div class="quote rv"><p class="q">Usama ibn Zayd (R) said, “I said: ‘O Messenger of Allah ﷺ, I do not see you fasting in any other month like you fast in Sha’ban.’ He ﷺ said: ‘That is a month to which people do not pay attention, between Rajab and Ramadan, and it is a month in which deeds are lifted up to the Lord of the worlds. I like for my deeds to be lifted up when I am fasting.’”</p><span class="src">[Sahih al-Targhib wa’l-Tarhib]</span></div>
+ <p class="rv">Also, you can make up for missed fasts (if any) of the previous Ramadan in Sha’ban. Aishah (R) said:</p>
+ <div class="quote rv">${arabic('إِنْ كَانَ لَيَكُونُ عَلَىَّ الصِّيَامُ مِنْ رَمَضَانَ فَمَا أَقْضِيهِ حَتَّى يَجِيءَ شَعْبَانُ')}<p class="q">Meaning: “I would own fasts from Ramadan and I would not make them up until Shaban came.”</p><span class="src">[Sunan an-Nasa’i: 2321]</span></div>`,
+ today:'Pick the days of Sha’ban you will fast, and count any fasts you still owe from last Ramadan.',
+ remind:'A little fasting now eases you into the month.',
+ notes:['Sha’ban fasting days and fasts to make up',2]},
+{n:8,title:'Stand in the night',orig:'Perform More Voluntary Prayers',icon:'mat',
+ body:()=>`<p class="lead rv">Night prayers (Tahajjud/ Qiyam-ul-Layl) have great significance in Islam. Allah says in the Quran:</p>
+ <div class="quote rv">${arabic('إِنَّ نَاشِئَةَ ٱلَّيْلِ هِىَ أَشَدُّ وَطْـًۭٔا وَأَقْوَمُ قِيلًا')}<p class="q">Meaning: “Indeed, worship in the night is more impactful and suitable for recitation.”</p><span class="src">[Sura Muzzammil: 6]</span></div>
+ <p class="rv">Ramadan night prayers are even more special. Rasulullah ﷺ said:</p>
+ <div class="quote rv">${arabic('مَنْ قَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ')}<p class="q">Meaning: “Whoever stands (in the voluntary night prayer of) Ramadan out of faith and in the hope of reward, his previous sins will be forgiven.”</p><span class="src">[Sunan an-Nasa’i: 5030]</span></div>
+ <p class="rv">So, you should not miss out on this great opportunity. Try to wake up for Tahajjud starting tonight and make it a part of your daily life. Standing for long night prayers will become easier this way.</p>`,
+ today:'Set an alarm for tonight and wake up for Tahajjud, even if you only pray a little.',
+ remind:'Begin with a few quiet minutes. Length comes with practice.',
+ notes:['My Tahajjud plan (time, rak‘ahs, surahs)',2]},
+{n:9,title:'Strengthen the vessel',orig:'Take Care of Your Health and Physique',icon:'pulse',
+ body:()=>`<p class="lead rv">As Muslims, we must perform extensive and rigorous acts of worship during Ramadan. Not only do we need to fast the whole day, but we also have to stand up for long hours in Taraweeh and Tahajjud (Qiyam-ul-Layl). On top of that, we need to work as well.</p>
+ <p class="rv">So, it is extremely important to take good care of your health and physical condition beforehand. You can walk or jog early in the morning after Fajr. Work out a particular time in the gym if you can. If you have any health issues, consult with doctors before Ramadan comes.</p>
+ <p class="rv">All of these will build your stamina and help you perform the Ibadahs of Ramadan. You should start these in the month of Rajab.</p>
+ <div class="habits rv"><label class="cb"><input type="checkbox" data-k="h9-0"><span class="box"></span><span class="lbl">Walk or jog after Fajr</span></label><label class="cb"><input type="checkbox" data-k="h9-1"><span class="box"></span><span class="lbl">Fix a gym or workout time</span></label><label class="cb"><input type="checkbox" data-k="h9-2"><span class="box"></span><span class="lbl">Consult a doctor about any health issue</span></label><label class="cb"><input type="checkbox" data-k="h9-3"><span class="box"></span><span class="lbl">Begin in the month of Rajab</span></label></div>`,
+ today:'Take a short walk after your next Fajr, and book a doctor’s visit if you have any health concern.',
+ remind:'A cared-for body can give more to worship.',
+ notes:['My stamina plan',3]},
+{n:10,title:'Count it early',orig:'Calculate Your Zakat Beforehand',icon:'scale',
+ body:()=>`<p class="lead rv">Like many others, you may give your Zakat in Ramadan. In that case, calculate your Zakat earlier if possible.</p>
+ <p class="rv">You can use a Zakat calculator to easily determine how much money you need to pay in Zakat this Ramadan.</p>
+ <div class="card rv"><div class="sheet"><label><span>Date I calculated</span><input class="ln" data-k="z-date" id="z-date" type="text"></label><label><span>Amount due</span><input class="ln" data-k="z-amt" id="z-amt" type="text"></label><label><span>Where I will give it</span><input class="ln" data-k="z-where" id="z-where" type="text"></label><label><span>When I will give it</span><input class="ln" data-k="z-when" id="z-when" type="text"></label></div></div>`,
+ today:'Gather your records and run your figures through a Zakat calculator this week.',
+ remind:'Settle your accounts early and the month stays free for worship.',
+ notes:['Notes on my Zakat',3]},
+{n:11,title:'Read to understand',orig:'Try to Understand the Meaning of the Quran',icon:'quran',
+ body:()=>`<p class="lead rv">Ramadan is the month of revelation of the Quran. So, the whole purpose of Ramadan is to get ourselves closer to the book of Allah. If we want to understand what Allah wants us to know, there is no alternative to understanding the word of Allah.</p>
+ <p class="rv">So, start now. Don’t delay. Spend as much time as you can reciting the Quran and reading its translation. With that, you will be able to understand what is being read to you in Taraweeh.</p>
+ <div class="card rv"><div class="sheet"><label><span>Translation I will read</span><input class="ln" data-k="q-tr" id="q-tr" type="text"></label><label><span>Daily reading goal</span><input class="ln" data-k="q-goal" id="q-goal" type="text"></label></div></div>`,
+ today:'Recite one page of the Quran and read its translation today.',
+ remind:'Understanding turns listening into connection.',
+ notes:['What I learned from my reading',3]},
+{n:12,title:'Build a steady rhythm',orig:'Maintain a Healthy Lifestyle',icon:'palm',
+ body:()=>`<p class="lead rv">A balanced routine helps you enter Ramadan with energy and focus. Start adjusting your sleep schedule early so the transition becomes easier. Eat nutritious meals, reduce junk food, and stay hydrated throughout the day.</p>
+ <p class="rv">Light exercise such as walking or stretching can keep your body active without draining your energy. Build habits now that will support you during fasting, such as mindful eating, regular movement, and proper rest.</p>
+ <p class="rv">A healthy routine strengthens both your worship and your productivity in Ramadan.</p>
+ <div class="habits rv"><label class="cb"><input type="checkbox" data-k="h12-0"><span class="box"></span><span class="lbl">Adjust my sleep schedule</span></label><label class="cb"><input type="checkbox" data-k="h12-1"><span class="box"></span><span class="lbl">Eat nutritious meals</span></label><label class="cb"><input type="checkbox" data-k="h12-2"><span class="box"></span><span class="lbl">Reduce junk food</span></label><label class="cb"><input type="checkbox" data-k="h12-3"><span class="box"></span><span class="lbl">Stay hydrated through the day</span></label><label class="cb"><input type="checkbox" data-k="h12-4"><span class="box"></span><span class="lbl">Walk or stretch lightly</span></label><label class="cb"><input type="checkbox" data-k="h12-5"><span class="box"></span><span class="lbl">Rest properly</span></label></div>`,
+ today:'Choose a bedtime that will suit Ramadan and keep to it tonight.',
+ remind:'Steady habits carry both worship and productivity.',
+ notes:['My daily routine for Ramadan',3]}
+];
+
+/* ---------- build ---------- */
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dots=cur=>Array.from({length:12},(_,i)=>`<i data-d="${i+1}"${cur===i+1?' class="cur"':''}></i>`).join('');
+$('tips').innerHTML=TIPS.map(t=>`
+<section class="page tip" id="tip-${t.n}">
+ <header class="tophead">
+  <div class="hl"><div class="num rv">${pad(t.n)}</div><p class="eyebrow">Tip ${pad(t.n)} of 12</p><h2 class="rv">${t.title}</h2><p class="orig">${t.orig}</p></div>
+  <div class="medal" aria-hidden="true"><svg viewBox="0 0 100 100">${ICON[t.icon]}</svg></div>
+ </header>
+ <div class="tbody">
+  ${t.body()}
+  <div class="today rv"><span class="tag">Start today</span><p>${t.today}</p></div>
+  <div class="foot rv"><label class="cb"><input type="checkbox" class="tipdone" data-k="tip-${t.n}" data-n="${t.n}"><span class="box"></span><span class="lbl">I have started this.</span></label><p class="remind">${SPARK}<span>${t.remind}</span></p></div>
+ </div>
+ ${t.notes?notes('t'+t.n,t.notes[0],t.notes[1]):''}
+ <div class="pfoot"><span>12 Powerful Tips</span><div class="pdots" data-cur="${t.n}">${dots(t.n)}</div><span>${pad(t.n+2)}</span></div>
+</section>`).join('');
+
+$('introList').innerHTML=['Prepare your heart','Prepare your habits','Prepare your schedule','Prepare your body','Prepare your relationship with the Quran']
+ .map((s,i)=>`<label class="cb"><input type="checkbox" data-k="intro-${i}"><span class="box"></span><span class="lbl">${s}</span></label>`).join('');
+document.querySelectorAll('.pdots').forEach(d=>{if(!d.children.length)d.innerHTML=dots(0)});
+
+$('kl').innerHTML=['What invalidates fasting?','What does not invalidate fasting?','Zakat al-Fitr','I’tikaf','Sunnahs of fasting']
+ .map((s,i)=>`<div class="row"><label class="cb"><input type="checkbox" data-k="kl-${i}"><span class="box"></span><span class="lbl">${s}</span></label><label><small>Learned from</small><input class="ln" type="text" data-k="klsrc-${i}" id="klsrc-${i}" aria-label="Source for ${s}"></label></div>`).join('');
+
+const rows=['Fajr','Dhuhr','Asr','Maghrib','Isha','Taraweeh','Quran','Dhikr &amp; dua','Sadaqah'];
+let g='<span></span>'+Array.from({length:10},(_,i)=>`<span class="h">${i+1}</span>`).join('');
+rows.forEach((r,ri)=>{g+=`<span class="r">${r}</span>`+Array.from({length:10},(_,d)=>`<label><input type="checkbox" data-k="pl-${ri}-${d}" aria-label="${r.replace('&amp;','and')}, day ${d+1}"><span class="c"></span></label>`).join('')});
+$('pgrid').innerHTML=g;
+
+$('chips').innerHTML='<a href="#intro" data-t="intro">Intro</a>'+TIPS.map(t=>`<a href="#tip-${t.n}" data-t="tip-${t.n}" aria-label="Tip ${t.n}: ${t.title}">${t.n}</a>`).join('')+'<a href="#tracker" data-t="tracker">Tracker</a>';
+$('tlist').innerHTML=TIPS.map(t=>`<a href="#tip-${t.n}" data-n="${t.n}"><span class="st"></span><span class="n">${pad(t.n)}</span>${t.title}</a>`).join('');
+
+/* ---------- state (per-viewer, best effort) ---------- */
+const KEY='ramadan-guide-v1';let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+document.querySelectorAll('[data-k]').forEach(el=>{const v=S[el.dataset.k];if(el.type==='checkbox')el.checked=!!v;else if(v!=null)el.value=v});
+document.addEventListener('input',e=>{const el=e.target.closest('[data-k]');if(!el)return;S[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;save();update()});
+
+const MSG=[[0,'Begin with one tip today.'],[1,'A good start. Keep going, one tip at a time.'],[4,'You are building real momentum.'],[8,'Most of the work is done. Finish strong.'],[12,'All twelve started. Ramadan Mubarak in advance.']];
+function update(){
+  const done=[...document.querySelectorAll('.tipdone')].map(c=>c.checked),c=done.filter(Boolean).length;
+  $('tnCount').textContent=c+' of 12 tips started';$('tnFill').style.width=(c/12*100)+'%';$('tnBar').setAttribute('aria-valuenow',c);
+  $('ringFg').style.strokeDashoffset=408*(1-c/12);$('ringNum').firstChild.nodeValue=c;
+  $('ringMsg').textContent=[...MSG].reverse().find(m=>c>=m[0])[1];
+  document.querySelectorAll('.pdots').forEach(d=>[...d.children].forEach(i=>i.classList.toggle('on',!!done[i.dataset.d-1])));
+  document.querySelectorAll('.tlist a').forEach(a=>a.classList.toggle('on',!!done[a.dataset.n-1]));
+  document.querySelectorAll('.chips a').forEach(a=>{const m=/^tip-(\d+)$/.exec(a.dataset.t);a.classList.toggle('done',!!(m&&done[m[1]-1]))});
+}
+update();
+
+/* ---------- scroll spy + reveal ---------- */
+const chipFor=id=>document.querySelector('.chips a[data-t="'+id+'"]');
+if('IntersectionObserver' in window){
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.chips a').forEach(a=>a.classList.remove('act'));const c=chipFor(e.target.id);if(c){c.classList.add('act');c.scrollIntoView({block:'nearest',inline:'center'})}}}),{rootMargin:'-35% 0px -55% 0px'});
+  document.querySelectorAll('#intro,.tip,#tracker').forEach(s=>spy.observe(s));
+  const rev=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');rev.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach((el,i)=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');rev.observe(el)}});
+}
+
+/* ---------- cover: twinkling stars + gold dust ---------- */
+(function(){
+  const st=$('stars'),P=[[12,14,14],[46,9,9],[58,22,12],[78,12,8],[88,34,10],[9,36,9],[34,28,7],[91,52,7],[20,52,8]];
+  st.innerHTML=P.map((p,i)=>`<svg viewBox="0 0 20 20" style="left:${p[0]}%;top:${p[1]}%;width:${p[2]}px;height:${p[2]}px;animation-delay:${(i*.7).toFixed(1)}s"><path d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z"/></svg>`).join('');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=$('dust'),cx=cv.getContext('2d');if(!cx)return;
+  let w,h,pts=[];
+  const fit=()=>{const r=cv.getBoundingClientRect();w=cv.width=r.width;h=cv.height=r.height};fit();addEventListener('resize',fit);
+  for(let i=0;i<34;i++)pts.push({x:Math.random(),y:Math.random(),r:Math.random()*1.7+.5,s:Math.random()*.00006+.00002,a:Math.random()*.5+.2,p:Math.random()*6});
+  (function loop(t){cx.clearRect(0,0,w,h);pts.forEach(p=>{p.y-=p.s*16;if(p.y<-.02){p.y=1.02;p.x=Math.random()}const x=(p.x+Math.sin(t/2600+p.p)*.012)*w;cx.globalAlpha=p.a*(.6+.4*Math.sin(t/900+p.p));cx.fillStyle='#E8CB8E';cx.beginPath();cx.arc(x,p.y*h,p.r,0,6.283);cx.fill()});requestAnimationFrame(loop)})(0);
+})();
+</script>
+
+</body>
+</html>
